@@ -1,0 +1,2 @@
+﻿/spark-worker CPU=3000000000 Memory=4294967296
+/spark-master CPU=500000000 Memory=2147483648

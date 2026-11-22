@@ -1,0 +1,159 @@
+{
+  "engine": "spark",
+  "input": "/data/raw/yellow_tripdata_2023-01.parquet",
+  "input_bytes": 47673370,
+  "columns": [
+    "tpep_pickup_datetime",
+    "total_amount"
+  ],
+  "versions": {
+    "spark": "4.1.4"
+  },
+  "measurements": [
+    {
+      "engine": "spark",
+      "trial": 1,
+      "seconds": 10.608897,
+      "rows": 3066766
+    },
+    {
+      "engine": "spark",
+      "trial": 2,
+      "seconds": 1.896736,
+      "rows": 3066766
+    },
+    {
+      "engine": "spark",
+      "trial": 3,
+      "seconds": 1.393594,
+      "rows": 3066766
+    }
+  ],
+  "result": [
+    {
+      "hour": 0,
+      "trip_count": 84969,
+      "revenue": 2416779.019999968
+    },
+    {
+      "hour": 1,
+      "trip_count": 59799,
+      "revenue": 1558476.779999997
+    },
+    {
+      "hour": 2,
+      "trip_count": 42040,
+      "revenue": 1036604.370000007
+    },
+    {
+      "hour": 3,
+      "trip_count": 27438,
+      "revenue": 705981.7100000008
+    },
+    {
+      "hour": 4,
+      "trip_count": 17835,
+      "revenue": 551727.7499999965
+    },
+    {
+      "hour": 5,
+      "trip_count": 18011,
+      "revenue": 649539.6100000021
+    },
+    {
+      "hour": 6,
+      "trip_count": 43860,
+      "revenue": 1325941.580000034
+    },
+    {
+      "hour": 7,
+      "trip_count": 86877,
+      "revenue": 2317824.750000041
+    },
+    {
+      "hour": 8,
+      "trip_count": 116865,
+      "revenue": 2926069.60999987
+    },
+    {
+      "hour": 9,
+      "trip_count": 131111,
+      "revenue": 3315762.629999816
+    },
+    {
+      "hour": 10,
+      "trip_count": 143666,
+      "revenue": 3633702.339999747
+    },
+    {
+      "hour": 11,
+      "trip_count": 154157,
+      "revenue": 3838050.119999678
+    },
+    {
+      "hour": 12,
+      "trip_count": 169858,
+      "revenue": 4308373.8099995535
+    },
+    {
+      "hour": 13,
+      "trip_count": 178739,
+      "revenue": 4676492.31999959
+    },
+    {
+      "hour": 14,
+      "trip_count": 191604,
+      "revenue": 5311244.709999568
+    },
+    {
+      "hour": 15,
+      "trip_count": 196424,
+      "revenue": 5332055.899999615
+    },
+    {
+      "hour": 16,
+      "trip_count": 195977,
+      "revenue": 5728111.569999621
+    },
+    {
+      "hour": 17,
+      "trip_count": 209493,
+      "revenue": 5931916.229999627
+    },
+    {
+      "hour": 18,
+      "trip_count": 215889,
+      "revenue": 5706585.629999667
+    },
+    {
+      "hour": 19,
+      "trip_count": 192801,
+      "revenue": 5226563.959999644
+    },
+    {
+      "hour": 20,
+      "trip_count": 165862,
+      "revenue": 4421870.559999851
+    },
+    {
+      "hour": 21,
+      "trip_count": 161548,
+      "revenue": 4402619.039999879
+    },
+    {
+      "hour": 22,
+      "trip_count": 147415,
+      "revenue": 4157365.5799999256
+    },
+    {
+      "hour": 23,
+      "trip_count": 114528,
+      "revenue": 3385532.639999975
+    }
+  ],
+  "spark_startup_seconds": 9.802554,
+  "input_partitions": 3,
+  "application_id": "app-20261119080834-0001",
+  "ui": "http://spark-master:4040",
+  "results_match": true
+}

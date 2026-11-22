@@ -1,0 +1,3 @@
+{"engine": "pandas", "trial": 1, "seconds": 0.323777, "rows": 3066766}
+{"engine": "pandas", "trial": 2, "seconds": 0.24247, "rows": 3066766}
+{"engine": "pandas", "trial": 3, "seconds": 0.18996, "rows": 3066766}

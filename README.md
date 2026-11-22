@@ -129,3 +129,28 @@ Phase 4 và Phase 5 nên lấy từ cùng một bộ dữ liệu Parquet đã đ
 - **Nguyên tắc dùng chung:** Phase 4 và Phase 5 cần ghi rõ nguồn dữ liệu, thời
   điểm chạy và các bộ lọc/phép biến đổi bổ sung; không sửa trực tiếp dữ liệu
   trong `data/cleaned/` hoặc `/user/tlc/cleaned/`.
+
+## 6. Phase 4 — So sánh Pandas và Spark
+
+Code nằm trong `src/benchmark.py`. Cả hai đọc cùng file tháng, cùng hai cột
+`tpep_pickup_datetime`, `total_amount`, rồi đếm chuyến và cộng tiền theo giờ.
+Mỗi bên chạy 3 lần, kiểm tra kết quả khớp nhau và lưu bảng thời gian.
+
+Mở Docker Desktop và khởi động cụm trước. Cài thư viện trong worker một lần
+(cần cài lại nếu tạo lại container):
+
+```powershell
+docker --context desktop-linux exec -u 0 spark-worker python3 -m pip install pandas==2.3.3 pyarrow==23.0.1
+$env:DOCKER_CONTEXT = 'desktop-linux'
+python run.py benchmark
+```
+
+Khi log báo kết quả khớp, Spark UI tại `http://localhost:4040` còn mở tối đa
+90 giây để chụp trang **Jobs** và **Stages**. Có thể xem log đang chạy trong
+`results/phase4/<run_id>/spark.log`. Thời gian chờ chụp ảnh không tính vào benchmark.
+Nếu chỉ cần chạy lại số đo, dùng `python run.py benchmark --ui-wait 0`.
+
+Kết quả nằm trong `results/phase4/<run_id>/`: `benchmark.csv` ghi từng lần,
+`summary.csv` ghi trung bình; JSON và log lưu kết quả đối chiếu, phiên bản và số
+partition. Chi tiết lần chạy đã kiểm chứng và ảnh thật: [PHASE4_RESULT.md](PHASE4_RESULT.md).
+Phần Phase 4 có sử dụng AI hỗ trợ triển khai và kiểm chứng.
