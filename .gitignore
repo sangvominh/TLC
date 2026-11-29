@@ -1,6 +1,20 @@
+# Python & môi trường ảo
 __pycache__/
+*.py[cod]
 /.venv/
-logs/
-/data/cleaned/
-/data/phase3_output/
-/outputs/
+
+# Nhật ký & bản sao lưu cục bộ
+/logs/
+
+# Dữ liệu tải thêm (giữ lại mẫu 2023-01 và taxi_zone_lookup.csv trong Git)
+/data/raw/yellow_tripdata_2023-0[2-9].parquet
+/data/raw/yellow_tripdata_2023-1[0-2].parquet
+
+# Dữ liệu trung gian sau bước chuẩn bị đầu vào
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Tệp tạm của Spark khi ghi CSV/Parquet
+*.crc
+._SUCCESS.crc
+.pending-*
