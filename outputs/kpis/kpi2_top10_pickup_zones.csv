@@ -1,0 +1,11 @@
+LocationID,Borough,Zone,trip_count,total_revenue,avg_fare,avg_distance
+132,Queens,JFK Airport,153806,11861728.93,60.7,15.51
+237,Manhattan,Upper East Side South,146027,2881810.86,12.38,1.8
+236,Manhattan,Upper East Side North,136516,2818885.38,13.18,1.98
+161,Manhattan,Midtown Center,133231,3142004.56,15.26,2.39
+186,Manhattan,Penn Station/Madison Sq West,107520,2506001.91,15.56,2.32
+162,Manhattan,Midtown East,103695,2391328.17,14.9,2.36
+142,Manhattan,Lincoln Square East,98582,2103897.53,13.67,2.2
+230,Manhattan,Times Sq/Theatre District,96959,2543012.0,17.43,3.0
+138,Queens,LaGuardia Airport,87896,5625709.97,41.46,9.67
+170,Manhattan,Murray Hill,86757,1986619.98,14.89,2.33

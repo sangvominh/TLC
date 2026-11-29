@@ -1,0 +1,7 @@
+cluster_id,zone_count,total_trips,avg_distance_miles,avg_duration_min,avg_fare_usd,avg_speed_mph,avg_weekend_pct,top_example_zones
+1,58,2628439,2.75,13.5,16.2,11.6,29.84,Upper East Side South (Manhattan); Upper East Side North (Manhattan); Midtown Center (Manhattan)
+4,19,261139,10.04,25.17,51.46,26.48,30.01,JFK Airport (Queens); LaGuardia Airport (Queens); East Elmhurst (Queens)
+5,10,40301,4.41,18.89,23.27,13.86,64.7,Lower East Side (Manhattan); Alphabet City (Manhattan); Two Bridges/Seward Park (Manhattan)
+0,98,22383,5.84,26.21,28.79,13.82,23.64,Sunnyside (Queens); Washington Heights South (Manhattan); Downtown Brooklyn/MetroTech (Brooklyn)
+2,27,2848,11.73,40.92,44.96,18.39,18.26,Canarsie (Brooklyn); Richmond Hill (Queens); Co-Op City (Bronx)
+3,1,56,4.75,9.89,91.07,21.93,35.71,Newark Airport (EWR)

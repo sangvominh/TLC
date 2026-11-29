@@ -7,7 +7,8 @@
 
 services:
   spark-master:
-    image: apache/spark:4.1.4-scala2.13-java17-python3-ubuntu
+    build: .
+    image: tlc-spark:4.1.4
     container_name: tlc-spark-master
     hostname: spark-master
     user: "0:0"
@@ -39,7 +40,8 @@ services:
       - tlc-spark-net
 
   spark-worker:
-    image: apache/spark:4.1.4-scala2.13-java17-python3-ubuntu
+    build: .
+    image: tlc-spark:4.1.4
     container_name: tlc-spark-worker
     hostname: spark-worker
     user: "0:0"
