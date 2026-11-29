@@ -1,11 +1,9 @@
 """Kiểm thử Phase 2 bằng dữ liệu mẫu riêng, không sửa dữ liệu HDFS của dự án."""
 
 from datetime import datetime, timedelta
-import json
 from pathlib import Path
 import tempfile
 import unittest
-from urllib.parse import urlparse
 
 from pyspark.sql import SparkSession, functions as F, types as T
 
@@ -51,11 +49,10 @@ class Phase2Test(unittest.TestCase):
     def check_pipeline(self, rows, expected_failed_rules):
         with tempfile.TemporaryDirectory(prefix="tlc-phase2-test-") as directory:
             root = Path(directory)
-            raw, output, reports = [f"{root.as_uri()}/{name}"
-                                    for name in ("raw", "cleaned", "reports")]
+            raw = (root / "raw").as_uri()
+            output = (root / "cleaned").as_uri()
             self.spark.createDataFrame(rows, SCHEMA).write.parquet(raw)
-            local_output = root.as_uri() + "/local-cleaned"
-            report, report_path = run_phase2(self.spark, raw, output, reports, local_output)
+            report = run_phase2(self.spark, raw, output)
             result = self.spark.read.parquet(output)
             actual = {row.test_id: row.asDict() for row in result.collect()}
             expected_ids = {row["test_id"] for row in rows
@@ -77,19 +74,10 @@ class Phase2Test(unittest.TestCase):
             self.assertEqual(result.schema["passenger_count"].dataType, T.IntegerType())
             self.assertEqual(result.schema["RatecodeID"].dataType, T.IntegerType())
             self.assertTrue((root / "cleaned" / "_SUCCESS").exists())
-            report_directory = Path(urlparse(report_path).path)
-            self.assertTrue((report_directory / "_SUCCESS").exists())
-            self.assertEqual(json.loads(next(report_directory.glob("part-*")).read_text()), report)
-            self.assertEqual(json.loads(next((root / "reports" / "latest").glob("part-*")).read_text()), report)
             self.assertTrue(report["validation"]["passed"])
             self.assertEqual(report["validation"]["invalid_rows"], 0)
             self.assertEqual(report["validation"]["output_rows"], len(expected_ids))
-            self.assertTrue(report["local_validation"]["passed"])
-            self.assertEqual(report["local_validation"], report["validation"])
-            self.assertEqual(report["local_output_path"], local_output)
-            local_rows = self.spark.read.parquet(local_output).collect()
-            self.assertEqual({row.test_id: row.asDict() for row in local_rows}, actual)
-            self.assertTrue((root / "local-cleaned" / "_SUCCESS").exists())
+            self.assertEqual(report["output_path"], output)
             return actual, report, [path.name for path in (root / "cleaned").iterdir()]
 
     def test_rules_boundaries_and_multiple_months(self):

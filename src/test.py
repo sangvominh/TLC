@@ -1,4 +1,6 @@
 
+import sys
+
 from pyspark.sql import SparkSession
 
 spark = (
@@ -15,7 +17,7 @@ hdfs_path = (
 )
 
 # Thử đọc dữ liệu gốc để kiểm tra kết nối Spark/HDFS.
-df = spark.read.parquet(hdfs_path)
+df = spark.read.parquet(sys.argv[1] if len(sys.argv) > 1 else hdfs_path)
 
 print("\n=== SCHEMA ===")
 df.printSchema()

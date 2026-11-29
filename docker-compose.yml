@@ -6,7 +6,6 @@ services:
   # =========================
   namenode:
     image: apache/hadoop:3.5.0
-    container_name: namenode
     hostname: namenode
     restart: unless-stopped
 
@@ -20,20 +19,21 @@ services:
       - HADOOP_HOME=/opt/hadoop
       - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
       - HDFS_NAMENODE_USER=root
+      - HADOOP_HEAPSIZE_MAX=512m
 
     volumes:
       - hadoop_namenode:/data/dfs/name
       - ./data:/local-data:ro
       - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
       - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
-      - ./scripts:/scripts:ro
 
     entrypoint: ["/bin/bash", "-c"]
     command:
-      - 'if [ ! -f /data/dfs/name/current/VERSION ]; then hdfs namenode -format -nonInteractive; fi; exec hdfs namenode'
+      - 'set -e; if [ ! -f /data/dfs/name/current/VERSION ]; then hdfs namenode -format -nonInteractive; fi; exec hdfs namenode'
 
     mem_limit: 1g
-    cpus: 0.25
+    # Khởi động Hadoop và các lệnh HDFS cần đủ CPU trong cụm cục bộ.
+    cpus: 1
 
     networks:
       - taxi-network
@@ -44,7 +44,6 @@ services:
   # =========================
   datanode:
     image: apache/hadoop:3.5.0
-    container_name: datanode
     hostname: datanode
 
     entrypoint: ["/bin/bash", "-c"]
@@ -54,6 +53,7 @@ services:
       HADOOP_CONF_DIR: /opt/hadoop/etc/hadoop
       HADOOP_HOME: /opt/hadoop
       HDFS_DATANODE_USER: root
+      HADOOP_HEAPSIZE_MAX: 512m
 
     user: "0:0"
 
@@ -70,7 +70,7 @@ services:
       - "9864:9864"
 
     mem_limit: 1g
-    cpus: 0.25
+    cpus: 1
     restart: unless-stopped
     networks:
       - taxi-network
@@ -81,7 +81,6 @@ services:
   # =========================
   spark-master:
     image: apache/spark:4.1.4-scala2.13-java17-python3-ubuntu
-    container_name: spark-master
     hostname: spark-master
     restart: unless-stopped
 
@@ -101,6 +100,7 @@ services:
       - ./config:/opt/hadoop-conf:ro
       - ./src:/opt/spark/work-dir
       - ./data:/data
+      - ./outputs:/outputs
 
     command:
       - /opt/spark/bin/spark-class
@@ -124,7 +124,6 @@ services:
   # =========================
   spark-worker:
     image: apache/spark:4.1.4-scala2.13-java17-python3-ubuntu
-    container_name: spark-worker
     hostname: spark-worker
     restart: unless-stopped
 
@@ -139,6 +138,7 @@ services:
     volumes:
       - ./config:/opt/hadoop-conf:ro
       - ./data:/data
+      - ./outputs:/outputs
 
     command:
       - /opt/spark/bin/spark-class

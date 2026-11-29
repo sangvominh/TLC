@@ -1,131 +1,64 @@
-# TLC — Spark và HDFS
+# Yellow Taxi NYC với HDFS và Spark
 
-## 1. Cài đặt
-
-- Cài Docker Desktop và mở ứng dụng trước khi chạy dự án.
-- Cài Python 3 và bảo đảm dùng được lệnh `python`.
-- Các lệnh bên dưới dùng Git Bash trên Windows. Có thể dùng PowerShell; riêng lệnh có `MSYS_NO_PATHCONV=1` thì bỏ tiền tố này.
-- Không cần cài Spark, Hadoop hoặc PySpark trên máy cá nhân; các thành phần này chạy trong Docker.
-
-Kiểm tra các công cụ:
-
-```bash
-python --version
-docker --version
-docker compose version
-```
-
-Đặt file `yellow_tripdata_2023-01.parquet` vào `data/raw/`.
-
-## 2. Hướng dẫn chạy
-
-Mở terminal tại thư mục gốc dự án, nơi chứa `run.py` và `docker-compose.yml`.
-
-**Bước 1: Khởi động Spark và HDFS**
-
-```bash
-docker compose up -d
-docker compose ps
-```
-
-**Bước 2: Nạp dữ liệu gốc lên HDFS**
-
-```bash
-MSYS_NO_PATHCONV=1 docker exec namenode bash /scripts/ingest_parquet.sh /local-data/raw/yellow_tripdata_2023-01.parquet /user/tlc/raw
-```
-
-Nếu dùng file khác, thay tên file trong lệnh trên.
-
-**Bước 3: Kiểm tra kết nối và chạy làm sạch**
-
-```bash
-python run.py test
-python run.py
-```
-
-Chạy từng lệnh và chờ hoàn tất. Khi làm sạch thành công, terminal hiện `XỬ LÝ HOÀN TẤT`.
-
-**Bước 4: Kiểm chứng lại kết quả**
-
-```bash
-python run.py verify
-```
-
-Xem danh sách dữ liệu sạch và báo cáo mới nhất:
-
-```bash
-MSYS_NO_PATHCONV=1 docker exec namenode hdfs dfs -ls /user/tlc/cleaned/
-MSYS_NO_PATHCONV=1 docker exec namenode hdfs dfs -cat '/user/tlc/reports/latest/part-*'
-```
-
-Parquet đầu ra nằm trong `data/cleaned/` trên máy cá nhân, đồng thời có một bản
-trên HDFS tại `/user/tlc/cleaned/`. Mỗi lần chạy làm sạch sẽ ghi đè cả hai bản.
-Spark Master và Worker cùng gắn thư mục `data/` vào `/data` để ghi/đọc các file này.
-Sau khi cập nhật cấu hình Docker, chạy lại `docker compose up -d` trước khi xử lý.
-
-**Dừng hệ thống**
-
-```bash
-docker compose down
-```
-
-Giao diện theo dõi: [HDFS NameNode](http://localhost:9870) · [Spark Master](http://localhost:8080).
-
-## 3. Cấu trúc thư mục
+Pipeline theo tháng cho đồ án Nhập môn Dữ liệu lớn.
 
 ```text
-TLC/
-├── config/                     # Cấu hình Hadoop/HDFS
-│   ├── core-site.xml           # Địa chỉ HDFS mặc định
-│   └── hdfs-site.xml           # Thư mục lưu trữ và số bản sao dữ liệu
-├── data/
-│   ├── raw/                    # File Parquet gốc trên máy cá nhân
-│   └── cleaned/                # Parquet đã làm sạch, sẵn sàng cho Phase 3
-├── scripts/
-│   └── ingest_parquet.sh       # Tải dữ liệu gốc lên HDFS
-├── src/
-│   ├── clean.py                # Làm sạch, chuẩn hóa và ghi dữ liệu cùng báo cáo
-│   ├── test.py                 # Kiểm tra Spark đọc được dữ liệu gốc trên HDFS
-│   └── verify.py               # Kiểm chứng dữ liệu sạch đã ghi
-├── tests/
-│   └── test_clean.py           # Kiểm thử code bằng dữ liệu mẫu có các trường hợp lỗi
-├── run.py                      # Gọi các tác vụ clean/test/verify trong Docker
-├── docker-compose.yml         # Khởi tạo NameNode, DataNode, Spark Master và Worker
-└── README.md                   # Hướng dẫn sử dụng dự án
+data/raw/ → HDFS thô → Spark làm sạch → HDFS sạch → Spark SQL → 5 CSV + report.json
 ```
 
-Dữ liệu trong HDFS được lưu riêng với thư mục trên máy cá nhân:
+## Chạy một tháng
 
-```text
-/user/tlc/raw/                  # Dữ liệu gốc đã tải lên
-/user/tlc/cleaned/              # Dữ liệu Parquet sau khi làm sạch
-/user/tlc/reports/              # Báo cáo của từng lần chạy
-/user/tlc/reports/latest/       # Báo cáo mới nhất
+Mở Docker Desktop. Trong PowerShell tại thư mục repo, kiểm tra `docker compose version` và `python --version`. Dùng Python 3.9 trở lên. Nếu Windows chưa tìm thấy Docker Desktop cài theo người dùng, thêm đường dẫn này cho terminal hiện tại.
+
+```powershell
+$env:Path = "$env:LOCALAPPDATA\Programs\DockerDesktop\resources\bin;$env:Path"
 ```
 
-## 4. Bàn giao Phase 2 → Phase 3
+Repo có sẵn tháng `2023-01` và bảng tên vùng. Khi thiếu tệp, tải về `data/raw/` từ [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page). Tên tệp có dạng `yellow_tripdata_2023-MM.parquet` và `taxi_zone_lookup.csv`.
 
-- `src/clean.py`: làm sạch dữ liệu, tạo Parquet và báo cáo chất lượng.
-- `data/cleaned/`: dữ liệu Parquet đã làm sạch; Phase 3 dùng dữ liệu này.
-- `src/verify.py`: kiểm tra dữ liệu đầu ra của Phase 2.
-- `run.py`: chạy các tác vụ `test`, `clean` và `verify`.
+```powershell
+python run.py pipeline --month 2023-01
+```
 
-## 5. Bàn giao Phase 3 → Phase 4, 5
+Git Bash dùng `bash run_pipeline.sh --month 2023-01`. Tháng mặc định là `2023-01`. Để chạy nhiều tháng đã tải, truyền thêm `--month 2023-02` và các tháng cần xử lý.
 
-Phase 3 nhận dữ liệu đã làm sạch từ Phase 2 để phân tích. Kết quả bàn giao cho
-Phase 4 và Phase 5 nên lấy từ cùng một bộ dữ liệu Parquet đã được kiểm chứng:
+## Kết quả ở đâu?
 
-- **Nguồn dữ liệu chuẩn:** `data/cleaned/` trên máy cá nhân hoặc
-  `/user/tlc/cleaned/` trên HDFS. Dùng HDFS khi xử lý bằng Spark trong Docker.
-- **Điều kiện sử dụng:** chạy `python run.py verify` và chỉ tiếp tục khi kiểm
-  chứng báo thành công. Mỗi lần chạy `python run.py` sẽ ghi đè dữ liệu sạch cũ.
-- **Các cột hỗ trợ phân tích:** `trip_duration_min`, `pickup_date`,
-  `pickup_hour`, `pickup_month`, `is_weekend`; dữ liệu chuyến đi gốc đã được
-  lọc và chuẩn hóa vẫn được giữ trong Parquet.
-- **Báo cáo chất lượng:** `/user/tlc/reports/latest/` trên HDFS; báo cáo gồm
-  số dòng đầu vào/đầu ra, số dòng bị loại theo quy tắc, các chuyển đổi và kết
-  quả kiểm chứng. Lưu hoặc trích xuất báo cáo này cùng kết quả phân tích để
-  truy vết phiên dữ liệu đã dùng.
-- **Nguyên tắc dùng chung:** Phase 4 và Phase 5 cần ghi rõ nguồn dữ liệu, thời
-  điểm chạy và các bộ lọc/phép biến đổi bổ sung; không sửa trực tiếp dữ liệu
-  trong `data/cleaned/` hoặc `/user/tlc/cleaned/`.
+| Vị trí | Nội dung |
+|---|---|
+| HDFS `/user/tlc/raw/` | Tệp Parquet thô được dùng lại giữa các lượt. |
+| HDFS `/user/tlc/reference/taxi_zone_lookup.csv` | Bảng tra mã vùng. |
+| HDFS `/user/tlc/cleaned/<tháng>/<run_id>/` | Một bộ Parquet sạch cho lượt chạy. G2 đọc lại để kiểm chứng trước khi G3 bắt đầu. |
+| `outputs/<tháng>/<run_id>/` | Năm CSV và một `report.json`. Terminal in đường dẫn chính xác khi cả lượt thành công. |
+
+`report.json` chứa số dòng trước/sau, số lỗi trên dữ liệu thô, số dòng bị loại lần đầu theo từng quy tắc, đường dẫn HDFS, dung lượng, thời gian từng bước, cùng số dòng và schema của từng CSV. Xem [hướng dẫn điền báo cáo](docs/sync_notes.md).
+
+Để so tốc độ giữa hai lượt, dùng cùng tháng và xem `seconds` trong từng báo cáo. So riêng `cluster_startup`, `g1_ingest`, `spark_session`, `g2_clean` và `g3_kpis`. Lượt đã có tệp trên HDFS chỉ xác minh kích thước đầu vào; lượt nạp lần đầu còn tính thời gian chép tệp.
+
+Nếu lỗi giữa chừng, thư mục `.pending-…` là lượt chưa hoàn tất. Kết quả của lượt thành công trước vẫn nằm trong thư mục riêng. Các bản cũ trong `data/cleaned/` và `data/phase3_output/` thuộc cấu trúc trước đây.
+
+| CSV | Cách tính |
+|---|---|
+| `revenue_by_hour.csv` | Tổng `total_amount` theo giờ đón. |
+| `top10_zones.csv` | Mười mã vùng có nhiều chuyến đón nhất. Mã vùng tăng dần xử lý đồng hạng. |
+| `tip_rate_by_payment.csv` | Tổng tip ghi nhận chia tổng cước cùng tập chuyến. Nhóm tiền mặt và thiếu mã thanh toán để trống tỷ lệ. |
+| `weekday_weekend.csv` | Số chuyến và tổng tiền trung bình mỗi ngày có chuyến, chia ngày thường và cuối tuần. |
+| `avg_distance_by_zone.csv` | Quãng đường trung bình theo mã vùng đón. |
+
+Hai KPI vùng dùng chuyến có mã khớp bảng tra cứu. Các KPI giữ `RatecodeID = 99` và mã biểu giá null. [Từ điển dữ liệu TLC](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf)
+
+## Benchmark Pandas–Spark
+
+```powershell
+uv run --with pandas --with pyarrow run.py benchmark --month 2023-01 --repeats 3
+```
+
+`uv run` tự chuẩn bị môi trường cô lập với Pandas và PyArrow cho lệnh benchmark. Hai công cụ đọc cùng cột `trip_distance` từ cùng tệp Parquet, đếm dòng và tính tổng quãng đường. Mỗi công cụ chạy làm nóng một lượt. Báo cáo ghi từng thời gian đo, trung vị và kiểm tra kết quả khớp. Pandas chạy trên Windows, Spark chạy trong Docker và đọc bản gắn từ cùng thư mục máy. Ghi rõ điều kiện này khi so sánh. Thời gian khởi động cụm và tạo phiên Spark có trường riêng. Kết quả ở `outputs/benchmarks/`.
+
+## Đọc code và chẩn đoán
+
+- Mở `run.py` trước. Hàm `run_pipeline()` khởi động cụm, nạp dữ liệu rồi gọi `src/pipeline.py`.
+- `src/pipeline.py` dùng một phiên Spark cho cả `clean.py` và `analyze.py`. `verify.py` chỉ chứa logic đọc lại Parquet để kiểm chứng.
+- `python run.py test --month 2023-01` in schema, mẫu và số dòng Parquet thô đã nạp lên HDFS.
+- Khi cụm khởi động lỗi, dùng `docker compose ps` và `docker compose logs --tail 50 namenode datanode`. Giao diện cục bộ gồm [HDFS](http://localhost:9870), [Spark Master](http://localhost:8080) và [Spark UI](http://localhost:4040) khi ứng dụng đang chạy.
+- Khi cần dừng Docker, dùng `docker compose down`. Volume HDFS được giữ lại.

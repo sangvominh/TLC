@@ -1,118 +1,118 @@
-from pyspark.sql import SparkSession
-from pyspark.sql import functions as F
+"""Giai đoạn 3: tính năm KPI từ Parquet sạch và bảng vùng TLC."""
 
-CLEANED_PATH = "file:///data/cleaned/"
-ZONE_PATH = "file:///data/raw/taxi_zone_lookup.csv"
-OUTPUT_ROOT = "file:///data/phase3_output/"
+import csv
+import shutil
+from pathlib import Path
 
-def save_csv(dataframe, folder_name): # Hàm dùng chung để ghi từng kết quả KPI.
-    output_path = OUTPUT_ROOT + folder_name
-    (
-        dataframe.coalesce(1)
-        .write
-        .mode("overwrite")
-        .option("header", True)
-        .csv(output_path)
-    )
-    print(f"Đã ghi: {output_path}", flush=True)
+ZONE_SCHEMA = "LocationID LONG, Borough STRING, Zone STRING, service_zone STRING"
 
-def main():  # Hàm chính chạy toàn bộ giai đoạn 3.
-    spark = (
-        SparkSession.builder
-        .appName("TLC-Phase3-KPI")
-        .config("spark.sql.session.timeZone", "UTC")
-        .getOrCreate()
-    )
-
-    spark.sparkContext.setLogLevel("WARN")  # Giảm bớt log để dễ xem kết quả.
-
-    try: # Đảm bảo Spark vẫn được dừng nếu có lỗi.
-        trips = spark.read.parquet(CLEANED_PATH)
-        zones = (
-            spark.read
-            .option("header", True)
-            .option("inferSchema", True)
-            .csv(ZONE_PATH)
+KPI_QUERIES = {
+    # KPI 1 giữ mã 99/null vì tổng tiền ghi nhận không cần biết mã biểu giá.
+    "revenue_by_hour": """
+        SELECT pickup_hour, ROUND(SUM(total_amount), 2) AS revenue
+        FROM trips
+        GROUP BY pickup_hour
+        ORDER BY pickup_hour
+    """,
+    # KPI 2 giữ mã 99/null vì đếm chuyến theo vùng đón, khóa theo LocationID.
+    "top10_zones": """
+        SELECT z.LocationID, z.Borough, z.Zone, COUNT(*) AS trip_count
+        FROM trips t
+        JOIN zones z ON t.PULocationID = z.LocationID
+        GROUP BY z.LocationID, z.Borough, z.Zone
+        ORDER BY trip_count DESC, z.LocationID
+        LIMIT 10
+    """,
+    # KPI 3 giữ mã 99/null vì chỉ cần tiền tip, cước và phương thức đã ghi nhận.
+    # Cash và phương thức null không cho biết tip thực tế. Loại tip thiếu khỏi cả hai tổng.
+    "tip_rate_by_payment": """
+        WITH eligible AS (
+            SELECT payment_type, fare_amount, tip_amount,
+                   payment_type IS NOT NULL AND payment_type <> 2
+                       AND tip_amount IS NOT NULL AND NOT ISNAN(tip_amount) AS has_recorded_tip
+            FROM trips
         )
-
-        trips.createOrReplaceTempView("trips")  # Đăng ký dữ liệu chuyến xe để truy vấn bằng SQL.
-        zones.createOrReplaceTempView("zones")  # Đăng ký bảng vùng để truy vấn bằng SQL.
-
-        # KPI 1: tổng doanh thu theo giờ đón khách.
-        revenue_by_hour = spark.sql("""
-            SELECT pickup_hour, ROUND(SUM(total_amount), 2) AS revenue
+        SELECT payment_type, COUNT(*) AS trip_count,
+               COUNT(CASE WHEN has_recorded_tip THEN 1 END) AS eligible_trip_count,
+               ROUND(TRY_DIVIDE(
+                   100.0 * SUM(CASE WHEN has_recorded_tip THEN tip_amount END),
+                   SUM(CASE WHEN has_recorded_tip THEN fare_amount END)
+               ), 2) AS recorded_tip_rate_pct
+        FROM eligible
+        GROUP BY payment_type
+        ORDER BY payment_type NULLS LAST
+    """,
+    # KPI 4 giữ mã 99/null vì đo số chuyến và tiền ghi nhận trên các ngày có dữ liệu.
+    "weekday_weekend": """
+        WITH daily AS (
+            SELECT pickup_date, is_weekend, COUNT(*) AS daily_trip_count,
+                   SUM(total_amount) AS daily_revenue
             FROM trips
-            GROUP BY pickup_hour
-            ORDER BY pickup_hour
-        """)
-
-        # KPI 2: 10 vùng đón khách có nhiều chuyến nhất.
-        top10_zones = spark.sql("""
-            SELECT z.Borough, z.Zone, COUNT(*) AS trip_count
-            FROM trips t
-            JOIN zones z ON t.PULocationID = z.LocationID
-            GROUP BY z.Borough, z.Zone
-            ORDER BY trip_count DESC
-            LIMIT 10
-        """)
-
-        # KPI 3: phần trăm số chuyến theo phương thức thanh toán.
-        payment_share = spark.sql("""
-            SELECT
-                COALESCE(CAST(payment_type AS STRING), 'Unknown') AS payment_type,
-                COUNT(*) AS trip_count,
-                ROUND(
-                    COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (),
-                    2
-                ) AS percentage
-            FROM trips
-            GROUP BY payment_type
-            ORDER BY trip_count DESC
-        """)
-
-        # KPI 4: tính doanh thu từng ngày, rồi lấy trung bình theo nhóm ngày thường/cuối tuần.
-        weekday_weekend = spark.sql("""
-            WITH daily_revenue AS (
-                SELECT
-                    pickup_date,
-                    is_weekend,
-                    SUM(total_amount) AS daily_revenue
-                FROM trips
-                GROUP BY pickup_date, is_weekend
-            )
-            SELECT
-                CASE WHEN is_weekend THEN 'Weekend' ELSE 'Weekday' END AS day_type,
-                COUNT(*) AS day_count,
-                ROUND(AVG(daily_revenue), 2) AS avg_daily_revenue
-            FROM daily_revenue
-            GROUP BY is_weekend
-            ORDER BY is_weekend
-        """)
-
-        # KPI 5: số chuyến và quãng đường trung bình của từng vùng đón khách.
-        avg_distance_by_zone = spark.sql("""
-            SELECT
-                z.Borough,
-                z.Zone,
-                COUNT(*) AS trip_count,
-                ROUND(AVG(t.trip_distance), 2) AS avg_trip_distance
-            FROM trips t
-            JOIN zones z ON t.PULocationID = z.LocationID
-            GROUP BY z.Borough, z.Zone
-            ORDER BY avg_trip_distance DESC
-        """)
-
-        save_csv(revenue_by_hour, "revenue_by_hour")  # Ghi KPI doanh thu theo giờ.
-        save_csv(top10_zones, "top10_zones")  # Ghi KPI top 10 vùng đón.
-        save_csv(payment_share, "payment_share")  # Ghi KPI tỷ lệ thanh toán.
-        save_csv(weekday_weekend, "weekday_weekend")  # Ghi KPI ngày thường/cuối tuần.
-        save_csv(avg_distance_by_zone, "avg_distance_by_zone")  # Ghi KPI quãng đường theo vùng.
-
-        print("PHÂN TÍCH GIAI ĐOẠN 3 HOÀN TẤT", flush=True)  # Báo đã ghi xong 5 kết quả.
-
-    finally:  # Khối này luôn chạy, kể cả khi chương trình gặp lỗi.
-        spark.stop()  # Giải phóng phiên Spark.
+            GROUP BY pickup_date, is_weekend
+        )
+        SELECT CASE WHEN is_weekend THEN 'Weekend' ELSE 'Weekday' END AS day_type,
+               COUNT(*) AS day_count,
+               ROUND(AVG(daily_trip_count), 2) AS avg_daily_trip_count,
+               ROUND(AVG(daily_revenue), 2) AS avg_daily_revenue
+        FROM daily
+        GROUP BY is_weekend
+        ORDER BY is_weekend
+    """,
+    # KPI 5 giữ mã 99/null vì quãng đường không phụ thuộc mã biểu giá.
+    "avg_distance_by_zone": """
+        SELECT z.LocationID, z.Borough, z.Zone, COUNT(*) AS trip_count,
+               ROUND(AVG(t.trip_distance), 2) AS avg_trip_distance
+        FROM trips t
+        JOIN zones z ON t.PULocationID = z.LocationID
+        GROUP BY z.LocationID, z.Borough, z.Zone
+        ORDER BY avg_trip_distance DESC, z.LocationID
+    """,
+}
 
 
-if __name__ == "__main__":  # Chỉ chạy main khi chạy trực tiếp file này.
-    main()  # Bắt đầu phân tích.
+def run_analysis(spark, cleaned_path, lookup_path, output_dir):
+    """Đọc đúng Parquet sạch của lượt này và xuất năm tệp CSV có tên cố định."""
+    # Năm KPI dùng chung các cột này. Cache bản gọn để tránh quét lại Parquet.
+    trips = spark.read.parquet(cleaned_path).select(
+        "pickup_hour", "pickup_date", "is_weekend", "PULocationID",
+        "payment_type", "fare_amount", "tip_amount", "total_amount", "trip_distance",
+    ).persist()
+    trips.createOrReplaceTempView("trips")
+    zones = (spark.read.schema(ZONE_SCHEMA).option("header", True)
+             .option("mode", "FAILFAST").csv(lookup_path))
+    zones.createOrReplaceTempView("zones")
+    try:
+        return write_kpis(spark, output_dir)
+    finally:
+        trips.unpersist()
+
+
+def write_kpis(spark, output_dir):
+    outputs = {}
+    for name, query in KPI_QUERIES.items():
+        result = spark.sql(query)
+        temporary = Path(output_dir) / f".{name}"
+        result.coalesce(1).write.option("header", True).csv(temporary.as_uri())
+        parts = list(temporary.glob("part-*.csv"))
+        if len(parts) != 1:
+            raise RuntimeError(f"{name}: cần đúng một tệp CSV.")
+        schema = [{"name": field.name, "type": field.dataType.simpleString()}
+                  for field in result.schema]
+        with parts[0].open(encoding="utf-8", newline="") as stream:
+            rows = csv.reader(stream)
+            header = next(rows, [])
+            if header != result.columns:
+                raise RuntimeError(f"{name}: header khác schema Spark.")
+            count = 0
+            for row in rows:
+                if len(row) != len(header):
+                    raise RuntimeError(f"{name}: có dòng sai số cột.")
+                count += 1
+        if not count:
+            raise RuntimeError(f"{name}: CSV rỗng.")
+        final = Path(output_dir) / f"{name}.csv"
+        parts[0].replace(final)
+        shutil.rmtree(temporary)
+        outputs[name] = {"path": final.name, "rows": count, "schema": schema}
+        print(f"[G3] {final.name} | {count} dòng", flush=True)
+    return outputs

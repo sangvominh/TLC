@@ -1,0 +1,6 @@
+__pycache__/
+/.venv/
+logs/
+/data/cleaned/
+/data/phase3_output/
+/outputs/
