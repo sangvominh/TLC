@@ -1,11 +1,11 @@
 LocationID,Borough,Zone,trip_count,total_revenue,avg_fare,avg_distance
-132,Queens,JFK Airport,153806,11861728.93,60.7,15.51
-237,Manhattan,Upper East Side South,146027,2881810.86,12.38,1.8
-236,Manhattan,Upper East Side North,136516,2818885.38,13.18,1.98
-161,Manhattan,Midtown Center,133231,3142004.56,15.26,2.39
-186,Manhattan,Penn Station/Madison Sq West,107520,2506001.91,15.56,2.32
-162,Manhattan,Midtown East,103695,2391328.17,14.9,2.36
-142,Manhattan,Lincoln Square East,98582,2103897.53,13.67,2.2
-230,Manhattan,Times Sq/Theatre District,96959,2543012.0,17.43,3.0
-138,Queens,LaGuardia Airport,87896,5625709.97,41.46,9.67
-170,Manhattan,Murray Hill,86757,1986619.98,14.89,2.33
+132,Queens,JFK Airport,1910538,155383445.35,63.69,16.07
+237,Manhattan,Upper East Side South,1760986,36482214.81,13.18,1.82
+161,Manhattan,Midtown Center,1728505,43815879.21,16.72,2.49
+236,Manhattan,Upper East Side North,1567656,33410750.71,13.71,2.0
+162,Manhattan,Midtown East,1327745,32561500.39,16.09,2.42
+138,Queens,LaGuardia Airport,1280635,85939217.58,43.54,9.71
+186,Manhattan,Penn Station/Madison Sq West,1279415,32467138.46,17.26,2.41
+230,Manhattan,Times Sq/Theatre District,1234685,35644660.7,19.6,3.26
+142,Manhattan,Lincoln Square East,1229704,27479550.93,14.49,2.25
+170,Manhattan,Murray Hill,1105241,26917786.48,16.05,2.4

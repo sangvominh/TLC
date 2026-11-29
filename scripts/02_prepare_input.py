@@ -14,9 +14,10 @@ Cách chạy:
 
 import argparse
 import csv
+from functools import reduce
 import time
 from pathlib import Path
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import DataFrame, SparkSession, functions as F
 
 
 RAW_DIR = Path("/workspace/data/raw")
@@ -158,10 +159,14 @@ def main() -> None:
         print(f"CHUẨN BỊ ĐẦU VÀO ANALYTICS — THÁNG: {months}")
         print("=" * 65)
 
-        raw_df = spark.read.parquet(*input_paths)
-        raw_rows = raw_df.count()
+        # Xử lý Schema Drift thực tế của NYC TLC năm 2023 (tháng 01 dùng int64/double & airport_fee,
+        # tháng 02-12 đổi sang int32/int64 & Airport_fee): đọc riêng từng tệp tháng, chuẩn hóa về
+        # đúng 21 cột hợp đồng dữ liệu bằng build_clean_dataframe() rồi gộp bằng unionByName.
+        raw_dfs = [spark.read.parquet(p) for p in input_paths]
+        raw_rows = sum(df.count() for df in raw_dfs)
 
-        clean_df = build_clean_dataframe(raw_df, months)
+        clean_dfs = [build_clean_dataframe(df, months) for df in raw_dfs]
+        clean_df = reduce(DataFrame.unionByName, clean_dfs)
         PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
         t_write = time.perf_counter()

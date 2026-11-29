@@ -177,6 +177,20 @@ KPI_SQL = {
         GROUP BY z.Borough
         ORDER BY trip_count DESC
     """,
+
+    # KPI 7: Xu hướng sản lượng chuyến và doanh thu qua các tháng trong năm 2023
+    "kpi7_monthly_trend": """
+        SELECT
+            pickup_month,
+            COUNT(*) AS trip_count,
+            ROUND(SUM(total_amount), 2) AS total_revenue,
+            ROUND(AVG(fare_amount), 2) AS avg_fare,
+            ROUND(AVG(trip_distance), 2) AS avg_distance_miles,
+            ROUND(AVG(trip_duration_min), 2) AS avg_duration_min
+        FROM trips
+        GROUP BY pickup_month
+        ORDER BY pickup_month ASC
+    """,
 }
 
 
@@ -246,7 +260,7 @@ def main() -> None:
             print(f"--- {kpi_name}.csv ({row_count} dòng | {dt:.2f}s) ---")
             result_df.show(min(row_count, 10), truncate=False)
 
-        print(f"[OK] Đã xuất đủ 6 bảng KPI tại: {KPI_OUT_DIR} (tổng thời gian: {time.perf_counter() - t0:.2f}s)")
+        print(f"[OK] Đã xuất đủ {len(KPI_SQL)} bảng KPI tại: {KPI_OUT_DIR} (tổng thời gian: {time.perf_counter() - t0:.2f}s)")
 
         if args.hold_ui > 0:
             print(f"[UI] Giữ Spark UI tại http://localhost:4040 trong {args.hold_ui} giây...")
