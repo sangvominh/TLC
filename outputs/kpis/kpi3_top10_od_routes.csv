@@ -1,0 +1,11 @@
+pickup_borough,pickup_zone,dropoff_borough,dropoff_zone,trip_count,avg_distance,avg_duration_min,avg_total_amount
+Manhattan,Upper East Side South,Manhattan,Upper East Side North,255747,1.08,7.43,15.82
+Manhattan,Upper East Side North,Manhattan,Upper East Side South,218899,1.06,8.31,16.3
+Manhattan,Upper East Side South,Manhattan,Upper East Side South,169848,0.66,5.93,14.04
+Manhattan,Upper East Side North,Manhattan,Upper East Side North,163802,0.64,4.82,13.23
+Manhattan,Midtown Center,Manhattan,Upper East Side South,120001,1.09,9.65,17.37
+Manhattan,Upper East Side South,Manhattan,Midtown Center,117093,1.07,10.1,17.31
+Manhattan,Midtown Center,Manhattan,Upper East Side North,103732,1.96,13.66,22.18
+Manhattan,Lincoln Square East,Manhattan,Upper West Side South,97787,1.01,6.31,15.1
+Manhattan,Upper West Side South,Manhattan,Lincoln Square East,94287,0.89,6.15,14.61
+Manhattan,Upper East Side South,Manhattan,Midtown East,92394,0.99,8.75,16.34

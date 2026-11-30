@@ -1,0 +1,3 @@
+day_type,day_count,total_trips,avg_daily_trips,avg_daily_revenue,avg_distance_miles,avg_duration_min
+Weekday,260,27062236,104085.52,3038069.98,3.52,16.79
+Weekend,105,10073431,95937.44,2708265.15,3.68,15.5

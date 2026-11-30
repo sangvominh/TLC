@@ -1,0 +1,244 @@
+LocationID,Borough,Zone,cluster_id,trip_count,avg_distance,avg_duration_min,avg_fare,avg_speed_mph,weekend_share_pct
+237,Manhattan,Upper East Side South,0,1760986,1.82,11.99,13.18,9.19,20.54
+161,Manhattan,Midtown Center,0,1728505,2.49,15.35,16.72,8.95,19.96
+236,Manhattan,Upper East Side North,0,1567656,2.0,12.22,13.71,9.89,20.7
+162,Manhattan,Midtown East,0,1327745,2.42,14.47,16.09,9.59,20.85
+186,Manhattan,Penn Station/Madison Sq West,0,1279415,2.41,16.76,17.26,8.65,26.27
+230,Manhattan,Times Sq/Theatre District,0,1234685,3.26,16.99,19.6,10.06,26.46
+142,Manhattan,Lincoln Square East,0,1229704,2.25,12.79,14.49,10.33,27.22
+170,Manhattan,Murray Hill,0,1105241,2.4,14.3,16.05,9.69,22.97
+163,Manhattan,Midtown North,0,1085342,2.54,14.94,16.63,9.36,23.44
+239,Manhattan,Upper West Side South,0,1037835,2.3,12.57,14.7,10.69,27.92
+234,Manhattan,Union Sq,0,1005733,2.13,14.01,14.92,9.05,26.23
+48,Manhattan,Clinton East,0,991203,2.64,14.02,16.34,10.76,32.11
+68,Manhattan,East Chelsea,0,973488,2.59,16.47,17.48,9.34,29.13
+141,Manhattan,Lenox Hill West,0,886604,2.05,11.88,13.61,10.47,26.87
+79,Manhattan,East Village,0,880948,2.55,13.56,15.61,11.06,44.3
+164,Manhattan,Midtown South,0,864432,2.51,14.7,16.48,9.53,26.18
+249,Manhattan,West Village,0,831614,2.38,14.08,15.62,10.13,38.61
+107,Manhattan,Gramercy,0,784458,2.26,13.24,14.86,10.22,29.91
+140,Manhattan,Lenox Hill East,0,735230,2.44,13.41,15.37,10.85,17.97
+238,Manhattan,Upper West Side North,0,716545,2.33,12.4,14.55,11.06,24.75
+229,Manhattan,Sutton Place/Turtle Bay North,0,709389,2.15,12.83,14.36,10.17,25.21
+263,Manhattan,Yorkville West,0,708260,2.31,11.52,13.98,11.84,29.29
+246,Manhattan,West Chelsea/Hudson Yards,0,625420,2.45,15.52,16.61,9.6,30.6
+43,Manhattan,Central Park,0,619614,2.25,14.27,15.43,9.58,27.82
+100,Manhattan,Garment District,0,616524,2.58,15.52,17.79,9.18,24.62
+90,Manhattan,Flatiron,0,603718,2.27,13.89,15.26,9.63,31.4
+113,Manhattan,Greenwich Village North,0,511712,2.22,14.34,15.23,9.16,29.72
+231,Manhattan,TriBeCa/Civic Center,0,500055,3.21,16.54,18.94,11.25,26.01
+114,Manhattan,Greenwich Village South,0,497155,2.45,14.18,15.67,10.21,40.6
+262,Manhattan,Yorkville East,0,496387,2.52,12.21,14.98,11.91,22.56
+233,Manhattan,UN/Turtle Bay South,0,465079,2.75,14.48,17.03,10.9,23.92
+137,Manhattan,Kips Bay,0,402176,2.36,13.04,14.9,11.13,25.87
+143,Manhattan,Lincoln Square West,0,400033,2.24,12.48,14.3,10.63,24.27
+148,Manhattan,Lower East Side,0,386468,3.09,14.97,17.86,11.85,52.41
+144,Manhattan,Little Italy/NoLiTa,0,333400,2.66,15.84,17.12,9.97,39.15
+158,Manhattan,Meatpacking/West Village West,0,327377,2.78,15.81,17.34,10.23,37.56
+151,Manhattan,Manhattan Valley,0,295027,2.5,12.86,15.2,11.17,27.2
+211,Manhattan,SoHo,0,280479,2.63,15.79,17.01,9.88,36.91
+50,Manhattan,Clinton West,0,238770,2.7,13.86,16.36,11.39,31.29
+13,Manhattan,Battery Park City,0,216304,4.49,18.72,23.36,13.8,20.91
+75,Manhattan,East Harlem South,0,211786,2.59,13.19,15.52,11.76,24.07
+87,Manhattan,Financial District North,0,195037,4.62,19.22,23.9,14.0,27.4
+261,Manhattan,World Trade Center,0,192076,4.43,20.85,24.33,12.1,29.8
+125,Manhattan,Hudson Sq,0,184967,2.76,15.04,17.08,10.64,30.8
+166,Manhattan,Morningside Heights,0,165963,2.93,14.82,17.29,11.34,23.39
+88,Manhattan,Financial District South,0,101824,4.8,20.26,24.92,14.27,26.09
+24,Manhattan,Bloomingdale,0,93884,2.75,13.88,16.33,11.3,27.3
+41,Manhattan,Central Harlem,0,83063,2.77,13.88,16.22,11.15,30.59
+74,Manhattan,East Harlem North,0,74757,2.79,13.41,16.32,12.61,31.13
+209,Manhattan,Seaport,0,69259,4.24,18.11,22.48,13.76,32.91
+45,Manhattan,Chinatown,0,50661,3.7,19.07,21.42,11.22,33.5
+224,Manhattan,Stuy Town/Peter Cooper Village,0,46612,2.74,14.24,16.5,11.31,32.38
+4,Manhattan,Alphabet City,0,43898,3.06,15.11,17.64,11.72,55.5
+232,Manhattan,Two Bridges/Seward Park,0,42869,3.67,17.34,20.86,12.6,42.35
+42,Manhattan,Central Harlem North,0,29926,3.54,16.89,19.15,11.86,29.87
+116,Manhattan,Hamilton Heights,0,24114,4.03,16.93,20.93,13.44,28.89
+226,Queens,Sunnyside,0,23439,4.63,20.75,29.54,14.11,29.56
+65,Brooklyn,Downtown Brooklyn/MetroTech,0,23026,4.94,20.61,25.34,14.54,30.56
+152,Manhattan,Manhattanville,0,21721,3.29,14.74,18.17,12.79,26.36
+244,Manhattan,Washington Heights South,0,20989,5.04,19.43,24.65,14.99,23.63
+33,Brooklyn,Brooklyn Heights,0,17938,5.09,21.93,25.46,13.81,26.62
+7,Queens,Astoria,0,17080,3.66,17.42,19.91,12.62,33.93
+146,Queens,Long Island City/Queens Plaza,0,16868,3.34,16.21,19.46,12.5,32.71
+12,Manhattan,Battery Park,0,16566,4.54,21.41,24.96,12.72,35.9
+145,Queens,Long Island City/Hunters Point,0,16111,4.76,19.35,36.37,15.4,33.58
+255,Brooklyn,Williamsburg (North Side),0,14741,4.51,20.45,23.15,13.14,61.64
+25,Brooklyn,Boerum Hill,0,14141,4.66,22.01,23.57,12.42,32.63
+97,Brooklyn,Fort Greene,0,13801,4.29,20.67,22.73,12.26,32.93
+181,Brooklyn,Park Slope,0,11874,4.97,23.74,25.16,12.34,33.93
+256,Brooklyn,Williamsburg (South Side),0,11783,4.55,20.3,24.28,13.63,54.88
+66,Brooklyn,DUMBO/Vinegar Hill,0,11026,4.95,21.45,25.71,13.95,37.54
+80,Brooklyn,East Williamsburg,0,8002,5.58,21.4,28.06,15.99,62.87
+52,Brooklyn,Cobble Hill,0,7173,4.5,20.55,23.78,12.19,22.25
+129,Queens,Jackson Heights,0,7092,4.96,20.26,29.62,15.88,30.84
+112,Brooklyn,Greenpoint,0,6997,4.81,20.43,23.57,14.44,56.14
+260,Queens,Woodside,0,6522,4.44,19.36,28.85,14.43,31.48
+193,Queens,Queensbridge/Ravenswood,0,6194,3.81,19.33,21.59,11.73,22.97
+179,Queens,Old Astoria,0,5854,3.78,18.61,20.66,12.24,29.45
+49,Brooklyn,Clinton Hill,0,5447,5.33,27.07,25.92,11.94,28.75
+243,Manhattan,Washington Heights North,0,4832,6.4,22.14,28.98,16.67,29.14
+40,Brooklyn,Carroll Gardens,0,4507,4.55,19.96,23.21,13.09,22.25
+17,Brooklyn,Bedford,0,4487,5.37,27.81,26.47,11.7,30.0
+37,Brooklyn,Bushwick South,0,4425,5.9,28.24,28.05,12.99,45.58
+82,Queens,Elmhurst,0,4359,4.9,22.8,32.91,14.58,29.89
+189,Brooklyn,Prospect Heights,0,3909,5.25,24.6,25.92,12.42,35.69
+168,Bronx,Mott Haven/Port Morris,0,3576,4.93,23.64,25.41,13.19,26.79
+36,Brooklyn,Bushwick North,0,3098,6.09,25.41,27.78,14.6,62.43
+106,Brooklyn,Gowanus,0,1786,5.48,26.16,26.32,12.88,34.66
+83,Queens,Elmhurst/Maspeth,0,1451,4.81,20.6,29.41,15.57,30.32
+198,Queens,Ridgewood,0,1337,5.98,28.96,28.14,13.02,39.49
+217,Brooklyn,South Williamsburg,0,1169,4.51,22.37,24.94,12.3,29.43
+190,Brooklyn,Prospect Park,0,724,4.6,24.81,25.66,11.22,42.96
+34,Brooklyn,Brooklyn Navy Yard,0,685,4.74,21.84,23.97,13.15,37.37
+173,Queens,North Corona,0,628,4.83,22.6,25.01,12.85,31.37
+96,Queens,Forest Park/Highland Park,0,86,5.2,20.02,29.49,17.48,43.02
+61,Brooklyn,Crown Heights North,1,7815,5.68,31.88,28.0,10.95,25.35
+95,Queens,Forest Hills,1,4759,5.17,24.73,28.7,13.32,20.09
+76,Brooklyn,East New York,1,4680,6.87,38.2,32.78,11.83,18.25
+188,Brooklyn,Prospect-Lefferts Gardens,1,4663,5.87,34.11,28.7,10.37,24.1
+89,Brooklyn,Flatbush/Ditmas Park,1,4187,6.54,35.78,31.16,11.23,21.07
+225,Brooklyn,Stuyvesant Heights,1,4127,5.77,33.29,28.43,10.76,28.06
+197,Queens,Richmond Hill,1,3946,7.11,31.05,44.18,18.31,15.51
+39,Brooklyn,Canarsie,1,3584,8.58,43.59,37.93,12.83,15.18
+247,Bronx,West Concourse,1,3359,5.31,25.38,26.86,12.39,25.42
+51,Bronx,Co-Op City,1,3210,8.86,40.01,37.38,14.13,12.46
+205,Queens,Saint Albans,1,2908,7.63,37.87,33.01,12.01,10.76
+35,Brooklyn,Brownsville,1,2843,6.05,38.95,29.69,9.44,17.52
+218,Queens,Springfield Gardens North,1,2626,7.89,38.72,34.39,12.72,12.41
+213,Bronx,Soundview/Castle Hill,1,2476,7.09,32.52,31.29,14.06,17.0
+69,Bronx,East Concourse/Concourse Village,1,2430,5.57,31.8,27.63,10.59,18.64
+62,Brooklyn,Crown Heights South,1,2421,5.96,34.3,28.93,10.66,24.45
+177,Brooklyn,Ocean Hill,1,2389,6.38,33.96,30.86,11.6,24.49
+72,Brooklyn,East Flatbush/Remsen Village,1,2363,5.81,37.53,29.79,9.4,15.36
+91,Brooklyn,Flatlands,1,2343,6.47,40.53,30.8,9.88,15.83
+228,Brooklyn,Sunset Park West,1,2273,7.8,31.7,34.53,15.88,29.34
+196,Queens,Rego Park,1,2233,6.16,26.01,40.39,16.16,21.36
+159,Bronx,Melrose South,1,2190,4.57,27.04,24.14,10.24,21.37
+56,Queens,Corona,1,2151,6.61,29.66,41.29,15.86,22.27
+242,Bronx,Van Nest/Morris Park,1,2087,5.31,30.97,27.47,10.41,7.47
+235,Bronx,University Heights/Morris Heights,1,2053,9.29,37.09,37.26,14.73,17.63
+191,Queens,Queens Village,1,2026,9.29,37.94,37.56,15.63,12.78
+71,Brooklyn,East Flatbush/Farragut,1,2000,5.63,37.16,28.69,9.14,18.9
+254,Bronx,Williamsbridge/Olinville,1,1974,7.97,37.41,34.27,12.85,16.11
+127,Manhattan,Inwood,1,1917,7.87,29.76,32.56,16.86,28.74
+92,Queens,Flushing,1,1862,6.84,30.02,32.2,14.76,18.15
+55,Brooklyn,Coney Island,1,1803,12.32,52.13,47.13,15.52,11.87
+86,Queens,Far Rockaway,1,1666,12.95,57.88,47.81,14.05,13.75
+119,Bronx,Highbridge,1,1629,5.9,28.02,29.49,12.77,23.33
+167,Bronx,Morrisania/Melrose,1,1597,5.59,33.79,27.99,9.85,18.03
+121,Queens,Hillcrest/Pomonok,1,1595,6.13,30.74,28.33,12.67,9.34
+222,Brooklyn,Starrett City,1,1554,8.52,44.14,38.34,12.69,22.84
+117,Queens,Hammels/Arverne,1,1519,13.03,57.65,49.02,14.17,11.92
+182,Bronx,Parkchester,1,1489,6.51,35.8,29.61,11.38,13.9
+131,Queens,Jamaica Estates,1,1482,6.7,32.91,30.74,13.1,8.91
+169,Bronx,Mount Hope,1,1460,5.95,31.22,28.3,11.33,15.0
+203,Queens,Rosedale,1,1451,10.22,36.13,41.6,18.65,12.41
+78,Bronx,East Tremont,1,1441,6.38,31.47,29.54,12.03,15.61
+135,Queens,Kew Gardens Hills,1,1414,5.85,25.94,27.42,13.13,19.38
+220,Bronx,Spuyten Duyvil/Kingsbridge,1,1407,7.2,27.8,31.31,17.58,17.06
+202,Manhattan,Roosevelt Island,1,1402,5.64,25.54,29.53,13.45,31.95
+165,Brooklyn,Midwood,1,1358,6.1,41.79,29.84,9.12,9.35
+174,Bronx,Norwood,1,1326,7.32,34.94,32.4,12.42,11.84
+85,Brooklyn,Erasmus,1,1310,6.23,36.7,29.75,10.4,26.56
+18,Bronx,Bedford Park,1,1260,7.58,36.98,33.43,12.08,13.65
+241,Bronx,Van Cortlandt Village,1,1247,7.13,34.53,32.97,12.92,24.38
+47,Bronx,Claremont/Bathgate,1,1206,5.77,33.13,28.24,10.54,18.57
+139,Queens,Laurelton,1,1190,10.34,43.74,40.88,14.81,8.91
+210,Brooklyn,Sheepshead Bay,1,1172,10.91,45.55,41.82,16.22,19.11
+155,Brooklyn,Marine Park/Mill Basin,1,1167,7.98,39.24,36.28,13.94,16.88
+136,Bronx,Kingsbridge Heights,1,1163,7.62,37.2,32.72,12.64,16.08
+38,Queens,Cambria Heights,1,1127,10.03,38.93,42.44,17.14,15.17
+77,Brooklyn,East New York/Pennsylvania Avenue,1,1127,6.58,39.61,31.78,10.44,14.91
+26,Brooklyn,Borough Park,1,1083,6.57,38.52,31.07,10.01,11.36
+133,Brooklyn,Kensington,1,1047,6.95,31.86,35.27,13.81,24.26
+258,Queens,Woodhaven,1,1033,6.21,31.37,32.14,12.69,12.97
+32,Bronx,Bronxdale,1,983,6.61,36.47,31.58,10.72,11.7
+208,Bronx,Schuylerville/Edgewater Park,1,957,6.83,30.62,32.62,15.15,19.75
+29,Brooklyn,Brighton Beach,1,954,11.92,55.05,46.46,15.0,13.73
+259,Bronx,Woodlawn/Wakefield,1,952,9.7,39.3,38.76,15.41,14.5
+22,Brooklyn,Bensonhurst West,1,946,8.83,45.3,38.05,12.74,9.94
+250,Bronx,Westchester Village/Unionport,1,936,6.19,32.43,29.19,12.1,16.45
+185,Bronx,Pelham Parkway,1,934,5.67,31.81,28.71,10.76,11.46
+81,Bronx,Eastchester,1,928,7.92,38.56,34.26,12.66,15.95
+63,Brooklyn,Cypress Hills,1,916,6.85,33.4,33.6,13.15,22.49
+108,Brooklyn,Gravesend,1,895,12.42,49.09,43.79,16.25,15.98
+248,Bronx,West Farms/Bronx River,1,874,6.47,32.51,29.52,12.33,14.65
+123,Brooklyn,Homecrest,1,836,7.52,40.71,33.49,11.36,10.65
+160,Queens,Middle Village,1,804,6.4,26.56,40.61,16.46,19.65
+212,Bronx,Soundview/Bruckner,1,790,6.41,32.63,29.5,12.5,17.47
+21,Brooklyn,Bensonhurst East,1,754,8.99,44.24,37.18,13.0,15.65
+200,Bronx,Riverdale/North Riverdale/Fieldston,1,729,9.96,36.04,39.51,18.28,13.17
+257,Brooklyn,Windsor Terrace,1,727,6.77,29.63,32.4,14.94,29.02
+149,Brooklyn,Madison,1,724,8.16,38.75,33.85,12.81,15.75
+122,Queens,Hollis,1,716,7.14,34.94,31.85,12.06,13.27
+19,Queens,Bellerose,1,711,8.07,30.29,34.5,18.12,12.52
+20,Bronx,Belmont,1,710,6.52,33.52,31.26,11.66,17.46
+126,Bronx,Hunts Point,1,693,5.9,31.23,29.16,11.94,18.47
+60,Bronx,Crotona Park East,1,689,5.91,31.98,29.07,11.26,19.3
+227,Brooklyn,Sunset Park East,1,679,7.48,38.87,34.59,12.53,21.65
+54,Brooklyn,Columbia Street,1,678,5.85,21.12,28.29,16.36,31.56
+102,Queens,Glendale,1,667,5.09,28.01,28.28,10.93,13.04
+3,Bronx,Allerton/Pelham Gardens,1,663,7.16,35.67,32.21,12.02,12.82
+147,Bronx,Longwood,1,655,5.61,31.28,27.8,10.74,16.95
+94,Bronx,Fordham South,1,645,6.63,33.35,30.68,11.5,20.47
+180,Queens,Ozone Park,1,617,6.99,32.81,40.61,14.92,16.05
+67,Brooklyn,Dyker Heights,1,559,8.45,35.67,35.93,15.05,15.56
+192,Queens,Queensboro Hill,1,538,5.52,26.7,28.51,14.17,12.64
+171,Queens,Murray Hill-Queens,1,535,6.41,33.47,29.96,12.51,22.62
+207,Queens,Saint Michaels Cemetery/Woodside,1,502,5.98,26.58,38.77,17.19,17.53
+9,Queens,Auburndale,1,500,5.65,28.14,27.48,13.29,7.0
+16,Queens,Bayside,1,485,7.62,33.98,34.61,15.07,10.52
+98,Queens,Fresh Meadows,1,484,7.1,30.97,33.08,15.47,10.74
+53,Queens,College Point,1,478,8.67,33.05,36.89,17.28,15.27
+101,Queens,Glen Oaks,1,474,9.62,33.61,38.42,18.05,15.82
+201,Queens,Rockaway Park,1,455,12.05,50.25,47.13,15.23,16.92
+175,Queens,Oakland Gardens,1,449,7.0,28.98,31.05,18.78,13.59
+183,Bronx,Pelham Bay,1,359,7.18,32.72,31.87,12.95,13.09
+153,Manhattan,Marble Hill,1,306,7.16,28.75,30.45,14.79,24.84
+178,Brooklyn,Ocean Parkway South,1,258,7.26,38.54,31.97,12.26,9.3
+73,Queens,East Flushing,1,248,6.9,38.32,32.29,11.6,8.06
+128,Manhattan,Inwood Hill Park,1,205,6.99,24.08,31.11,16.49,18.54
+31,Bronx,Bronx Park,1,200,7.63,30.36,38.84,15.71,32.5
+46,Bronx,City Island,1,90,8.93,38.4,37.92,15.3,26.67
+58,Bronx,Country Club,1,48,5.37,22.6,27.91,15.24,16.67
+59,Bronx,Crotona Park,1,40,6.43,27.03,30.21,12.15,17.5
+132,Queens,JFK Airport,2,1910538,16.07,42.24,63.69,24.68,28.87
+138,Queens,LaGuardia Airport,2,1280635,9.71,30.55,43.54,21.02,23.48
+70,Queens,East Elmhurst,2,166473,9.51,29.64,42.63,21.07,24.22
+10,Queens,Baisley Park,2,10631,13.31,41.27,64.49,20.91,24.73
+93,Queens,Flushing Meadows-Corona Park,2,7822,9.6,24.79,56.97,26.2,33.71
+223,Queens,Steinway,2,6671,6.12,20.88,36.48,19.07,29.58
+216,Queens,South Ozone Park,2,5958,7.35,23.44,59.49,24.19,26.72
+130,Queens,Jamaica,2,5911,9.24,31.35,47.0,19.57,23.85
+215,Queens,South Jamaica,2,5288,11.26,36.47,55.44,19.97,23.71
+195,Brooklyn,Red Hook,2,4084,10.2,33.44,48.04,17.99,49.39
+219,Queens,Springfield Gardens South,2,3419,13.06,39.04,62.52,22.18,21.97
+134,Queens,Kew Gardens,2,3363,5.68,20.65,46.99,18.87,22.45
+28,Queens,Briarwood/Jamaica Hills,2,3161,8.59,27.57,47.3,20.84,27.81
+157,Queens,Maspeth,2,2755,6.06,21.43,40.95,18.54,45.12
+14,Brooklyn,Bay Ridge,2,2478,9.14,34.32,37.36,21.56,20.42
+194,Manhattan,Randalls Island,2,1394,6.75,21.66,49.48,20.42,38.45
+124,Queens,Howard Beach,2,1180,9.31,31.61,48.1,20.45,22.12
+1,EWR,Newark Airport,2,877,5.95,14.32,85.91,21.06,35.01
+23,Staten Island,Bloomfield/Emerson Hill,2,488,20.41,54.37,59.46,23.92,28.69
+11,Brooklyn,Bath Beach,2,485,10.44,37.26,42.68,20.76,14.64
+252,Queens,Whitestone,2,408,7.97,27.63,39.66,21.3,25.49
+154,Brooklyn,Marine Park/Floyd Bennett Field,2,389,7.78,20.28,39.17,25.19,33.42
+150,Brooklyn,Manhattan Beach,2,389,10.14,40.33,45.27,18.51,16.97
+6,Staten Island,Arrochar/Fort Wadsworth,2,383,1.54,3.17,10.32,44.19,31.59
+15,Queens,Bay Terrace/Fort Totten,2,316,10.18,33.12,39.99,20.48,20.89
+5,Staten Island,Arden Heights,2,290,18.66,62.08,64.07,20.14,30.69
+64,Queens,Douglaston,2,260,9.28,28.71,41.35,23.28,19.62
+44,Staten Island,Charleston/Tottenville,2,232,19.54,47.92,57.97,26.39,40.95
+120,Manhattan,Highbridge Park,2,175,8.11,20.99,47.99,21.52,33.14
+8,Queens,Astoria Park,2,168,7.12,23.46,55.37,21.66,32.14
+214,Staten Island,South Beach/Dongan Hills,2,145,18.25,40.26,58.59,27.6,1.38
+240,Bronx,Van Cortlandt Park,2,115,8.46,27.69,41.17,19.2,31.3
+253,Queens,Willets Point,2,112,12.06,27.88,56.8,25.55,27.68
+57,Queens,Corona,2,87,7.42,23.89,38.54,18.79,35.63
+184,Bronx,Pelham Bay Park,2,59,8.19,19.98,53.24,24.8,18.64
+118,Staten Island,Heartland Village/Todt Hill,2,50,12.77,38.76,50.53,20.22,46.0
+221,Staten Island,Stapleton,2,36,8.9,20.04,51.99,29.87,30.56
+2,Queens,Jamaica Bay,2,32,13.64,36.6,53.3,23.94,21.88

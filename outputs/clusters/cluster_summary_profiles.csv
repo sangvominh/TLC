@@ -1,0 +1,4 @@
+cluster_id,zone_count,total_trips,avg_distance_miles,avg_duration_min,avg_fare_usd,avg_speed_mph,avg_weekend_pct,top_example_zones
+0,95,33216856,3.62,17.69,20.58,11.95,31.87,Upper East Side South (Manhattan); Midtown Center (Manhattan); Upper East Side North (Manhattan)
+2,38,3427257,10.2,30.5,49.57,22.52,27.97,JFK Airport (Queens); LaGuardia Airport (Queens); East Elmhurst (Queens)
+1,110,161595,7.31,34.84,33.49,13.35,17.2,Crown Heights North (Brooklyn); Forest Hills (Queens); East New York (Brooklyn)

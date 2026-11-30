@@ -1,0 +1,5 @@
+months_count,clean_rows,parquet_size_mb,pandas_seconds,pandas_throughput_rows_s,pandas_peak_ram_mb,spark_uncached_seconds,spark_cached_seconds,spark_cached_throughput_rows_s,spark_worker_ram_mb,spark_session_init_s,results_match
+1,2993938,68.79,2.323,1288824,1450.8,4.162,3.063,977453,1111.2,10.21,True
+3,9162743,210.8,5.24,1748615,3935.5,6.094,4.46,2054427,1990.6,16.09,True
+6,19037944,439.34,12.691,1500114,7364.5,9.826,5.97,3188935,2474.6,10.13,True
+12,37135667,845.53,33.22,1117871,14116.7,15.78,11.713,3170466,3040.4,11.78,True

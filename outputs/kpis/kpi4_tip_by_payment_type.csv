@@ -1,0 +1,6 @@
+payment_type,payment_label,trip_count,trip_share_pct,avg_fare,recorded_tip_rate_pct
+1,Credit Card,29567364,79.62,19.64,22.33
+2,Cash,6185854,16.66,19.97,
+0,Flex Fare / Unclassified,1006506,2.71,22.95,15.34
+4,Dispute,243889,0.66,20.46,0.12
+3,No Charge,132054,0.36,18.4,0.06
