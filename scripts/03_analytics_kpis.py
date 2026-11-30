@@ -1,10 +1,10 @@
 """
-Bước 03 (Trọng tâm 1 — Processing -> Analytics): Phân tích 6 KPI nghiệp vụ bằng Spark SQL.
+Bước 03 (Trọng tâm 1 — Processing -> Analytics): Phân tích 7 KPI nghiệp vụ bằng Spark SQL.
 
 Các kỹ thuật tối ưu Apache Spark áp dụng trực tiếp trong tệp này:
   1. Partition Pruning  : Chỉ quét đúng các thư mục phân vùng pickup_month=... được yêu cầu.
   2. Column Pruning     : Chỉ nạp 12 cột cần thiết từ Parquet thay vì toàn bộ 21 cột.
-  3. DataFrame Caching  : .cache() bảng chuyến đi trong RAM Worker để dùng chung cho cả 6 câu SQL.
+  3. DataFrame Caching  : .cache() bảng chuyến đi trong RAM Worker để dùng chung cho cả 7 câu SQL.
   4. Broadcast Hash Join: Phát tán bảng taxi_zone_lookup.csv (265 dòng ~ 12 KB) tới mọi Worker,
                           tránh Shuffle hàng triệu dòng chuyến đi qua mạng khi JOIN.
 
@@ -195,7 +195,7 @@ KPI_SQL = {
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Tính 6 KPI nghiệp vụ bằng Spark SQL.")
+    parser = argparse.ArgumentParser(description="Tính 7 KPI nghiệp vụ bằng Spark SQL.")
     parser.add_argument("--months", nargs="+", default=["1"], help="Tháng cần phân tích: 1 | 1-3 | 1-12")
     parser.add_argument("--hold-ui", type=int, default=0, help="Giữ Spark UI (:4040) mở thêm N giây")
     args = parser.parse_args()
@@ -249,7 +249,7 @@ def main() -> None:
 
         print(f"  [Cache sẵn sàng] {total_rows:,} chuyến sạch | Nạp mất {time.perf_counter() - t0:.2f}s\n")
 
-        # 2. Thực thi lần lượt 6 truy vấn KPI trên dữ liệu đã cache
+        # 2. Thực thi lần lượt 7 truy vấn KPI trên dữ liệu đã cache
         for kpi_name, sql_query in KPI_SQL.items():
             t_kpi = time.perf_counter()
             result_df = spark.sql(sql_query)

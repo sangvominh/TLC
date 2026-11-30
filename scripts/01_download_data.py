@@ -1,6 +1,8 @@
 """
 Bước 01: Tải dữ liệu NYC Yellow Taxi 2023 và bảng vùng từ nguồn chính thức NYC TLC.
 
+Tải qua tệp tạm .part trước khi đổi tên — nếu rớt mạng giữa chừng sẽ không để lại tệp hỏng trong data/raw/
+
 Chạy trực tiếp trên máy host (không cần thư viện ngoài, chỉ dùng Python chuẩn):
   python scripts/01_download_data.py --months 1          # Kiểm tra / tải tháng 1
   python scripts/01_download_data.py --months 1-3        # Tải tháng 1 đến tháng 3

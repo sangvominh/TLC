@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   Chạy tự động trọn gói quy trình NYC Yellow Taxi 2023 (Processing -> Analytics) trên Windows PowerShell.
 

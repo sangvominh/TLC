@@ -1,10 +1,11 @@
 """
 Bước 00: Kiểm tra cụm Spark Standalone và đọc thử dữ liệu mẫu.
-
+kết nối spark://spark-master:7077, yêu cầu 3g RAM Executor, kiểm tra đọc bảng vùng (265 dòng) và file mẫu tháng 2023-01 (3,066,766 dòng, 19 cột).
 Cách chạy từ máy host (PowerShell / Terminal):
   docker compose exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 /workspace/scripts/00_check_cluster.py
 
 Thêm --hold-ui 60 ở cuối lệnh nếu muốn giữ Spark UI (http://localhost:4040) mở trong 60 giây để quan sát.
+Có tham số --hold-ui <giây> để giữ cổng http://localhost:4040 không tự tắt sau khi job kết thúc (rất tiện để chụp ảnh minh chứng sau này).
 """
 
 import argparse
