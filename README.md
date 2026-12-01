@@ -1,26 +1,18 @@
 # Phân tích & Khai phá Dữ liệu NYC Yellow Taxi 2023 (`Processing → Analytics`)
 
-Đồ án học phần **Nhập môn Dữ liệu lớn** — Thiết kế, triển khai và kiểm chứng giai đoạn **`Processing → Analytics`** sử dụng **Apache Spark 4.1.4 (Spark SQL & PySpark MLlib)** trên cụm Docker Standalone, thực nghiệm trên trọn bộ **12 tháng năm 2023 (`38,310,226` bản ghi thô → `37,135,667` chuyến hợp lệ, tổng doanh thu \$1.074 tỷ)**.
-
 ---
 
-## 1. Định hướng đồ án & Lý do các Quyết định Thiết kế trọng tâm
+## 1. Lý do các Quyết định Thiết kế trọng tâm
 
-Đồ án được thiết kế theo nguyên tắc **tinh gọn, đúng ranh giới quy trình và mọi lựa chọn kỹ thuật đều có bằng chứng thực nghiệm**:
-
-### 1.1. Định hướng phạm vi: Khép kín ranh giới `Processing → Analytics`
-- **Quyết định**: Tập trung sâu vào đúng 1 quy trình con đã đăng ký là **`Processing → Analytics`**, đồng thời xây dựng riêng bước chuẩn bị hợp đồng dữ liệu đầu vào (`02_prepare_input.py`) tách biệt rõ ràng ở phía trước.
-- **Lý do & Ý nghĩa**: Đảm bảo dự án **tự chủ 100%** (người chấm chạy lại được từ dữ liệu công khai mà không phụ thuộc tiến độ nhóm khác), nhưng không bị sa đà vào các thành phần ngoại vi để dồn toàn bộ chiều sâu cho tầng **Analytics**: kết hợp **Phân tích mô tả (7 KPI Spark SQL)** + **Khai phá học máy (K-Means MLlib)** + **Thực nghiệm mở rộng quy mô (1 → 12 tháng)**.
-
-### 1.2. Tại sao chọn NYC Yellow Taxi trọn năm 2023 (12 tháng ~ 38.31 triệu dòng)?
+Tại sao chọn NYC Yellow Taxi trọn năm 2023 (12 tháng ~ 38.31 triệu dòng)?
 - **Lý do chọn năm 2023**: Là năm đầu tiên giao thông New York phục hồi ổn định trọn vẹn sau đại dịch COVID-19, phản ánh đúng quy luật đi lại đô thị và đủ 4 mùa để phân tích tính chu kỳ (`kpi7`).
 - **Ý nghĩa của việc mở rộng lên 12 tháng**: Ở quy mô 1 tháng (~3 triệu dòng, `68.8 MB`), Pandas chạy trên máy cá nhân vẫn nhanh hơn Spark (`2.32s` vs `4.16s`). Chỉ khi mở rộng lên **6–12 tháng (`37.14 triệu` dòng sạch)**, đỉnh RAM của Pandas mới vọt lên **14.12 GB** (gây nghẽn bộ nhớ trên máy 16 GB), qua đó chứng minh **thực chứng** lý do bài toán cần xử lý phân tán bằng Spark (**Volume**), bên cạnh dữ liệu bẩn thực tế (**Veracity**: `3.07%` dòng lỗi) và biến đổi lược đồ (**Variety / Schema Drift**).
 
-### 1.3. Tại sao dùng cụm Spark Standalone trên Docker và KHÔNG dựng HDFS?
+Tại sao dùng cụm Spark Standalone trên Docker và KHÔNG dựng HDFS?
 - **Quyết định**: Triển khai cụm `spark-master` + `spark-worker` (`4 cores`, `4 GB RAM`, `executor.memory = 3g`) đọc trực tiếp Parquet phân vùng qua Docker Volume dùng chung `/workspace`, lược bỏ `NameNode`/`DataNode` của HDFS.
 - **Lý do & Ý nghĩa**: HDFS thuộc giai đoạn `Ingestion → Storage` (ngoài phạm vi nhóm). Trên máy cá nhân 16 GB RAM, bỏ 2 tiến trình JVM của HDFS giúp tiết kiệm **~2 GB RAM** để cấp trực tiếp cho Spark Executor, giảm thời gian khởi động cụm xuống còn vài giây mà vẫn giữ nguyên **100% cơ chế tính toán phân tán, Partition Pruning, DAG và giao diện giám sát Spark UI (`:8080`, `:4040`)**.
 
-### 1.4. Các quyết định xử lý dữ liệu & tối ưu hóa Spark cốt lõi
+Các quyết định xử lý dữ liệu & tối ưu hóa Spark cốt lõi
 
 | Hạng mục | Quyết định kỹ thuật | Lý do & Ý nghĩa thực tiễn |
 |---|---|---|
@@ -169,5 +161,3 @@ Khi không sử dụng cụm Docker nữa, tắt bằng: `docker compose down`.
 | **3 tháng** | 9,162,743 | 210.8 MB | 5.24s | 3,935.5 MB | 6.09s | **4.46s** | 1,990.6 MB | `True` |
 | **6 tháng** | 19,037,944 | 439.3 MB | 12.69s | 7,364.5 MB | **9.83s** | **5.97s** | 2,474.6 MB | `True` |
 | **12 tháng** | 37,135,667 | 845.5 MB | 33.22s | **14,116.7 MB** | **15.78s** | **11.71s** | **3,040.4 MB** | `True` |
-
-Xem khung báo cáo 9 chương điền sẵn số liệu thật, ma trận lập luận thiết kế, phân công thành viên và hướng dẫn đọc 6 ảnh chụp Spark UI tại [docs/REPORT_BLUEPRINT.md](docs/REPORT_BLUEPRINT.md).
